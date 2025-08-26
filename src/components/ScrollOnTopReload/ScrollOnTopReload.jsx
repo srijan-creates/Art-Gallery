@@ -2,7 +2,11 @@ import { useEffect } from 'react';
 
 const ScrollToTopOnReload = () => {
   useEffect(() => {
-    window.scrollTo(0, 0);
+    const timer = setTimeout(() => {
+      window.scrollTo(0, 0);
+    }, 100);
+
+    return () => clearTimeout(timer);
   }, []);
 
   return null;
